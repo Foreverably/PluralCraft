@@ -67,7 +67,6 @@ final class PluralCraftClientCommands
 	private static void sendStatus(FabricClientCommandSource source)
 	{
 		PluralCraftOAuthClient.Tokens tokens = Client.sessionTokens;
-		PluralBuddyApiClient.Alter active = ClientProxy.activeAlter();
 
 		if (tokens == null)
 		{
@@ -82,6 +81,7 @@ final class PluralCraftClientCommands
 		}
 		else
 		{
+			PluralBuddyApiClient.Alter active = ClientProxy.activeAlter();
 			source.sendFeedback(
 					active == null
 							? Component.literal("PluralCraft ")

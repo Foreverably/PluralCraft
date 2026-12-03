@@ -20,6 +20,11 @@ final class ClientProxy
 	static void initializeActiveAlter()
 	{
 		PluralBuddyApiClient.Autoproxy effective = effectiveAutoproxy();
+		if (effective == null)
+		{
+			Client.latchedAlterId = null;
+			return;
+		}
 		String mode = effective.autoproxyMode().toLowerCase();
 
 		if (mode.contains("alter") || mode.contains("latch"))
@@ -38,17 +43,23 @@ final class ClientProxy
 
 	private static String autoproxyMode()
 	{
-		if (Client.linkedAutoproxy.isEmpty())
+		PluralBuddyApiClient.Autoproxy effective = effectiveAutoproxy();
+		if (effective == null)
 		{
 			return "off";
 		}
-		return effectiveAutoproxy().autoproxyMode().toLowerCase();
+		return effective.autoproxyMode().toLowerCase();
 	}
 
 	private static PluralBuddyApiClient.Autoproxy effectiveAutoproxy()
 	{
 
 		// Probably the worst way to do this but if it works it works.
+
+		if (Client.linkedAutoproxy.isEmpty())
+		{
+			return null;
+		}
 
 		for (PluralBuddyApiClient.Autoproxy entry : Client.linkedAutoproxy)
 		{
@@ -88,6 +99,10 @@ final class ClientProxy
 	static PluralBuddyApiClient.Alter activeAlter()
 	{
 		PluralBuddyApiClient.Autoproxy effective = effectiveAutoproxy();
+		if (effective == null)
+		{
+			return null;
+		}
 		String mode = effective.autoproxyMode().toLowerCase();
 		if (mode.contains("alter"))
 		{
