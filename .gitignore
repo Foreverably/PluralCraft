@@ -586,4 +586,5 @@ FodyWeavers.xsd
 .history
 .ionide
 
-# End of https://mrkandreev.name/snippets/gitignore-generator/#Java,Web,Gradle,Maven,Intellij,VisualStudio,VisualStudioCode
+# Minecraft
+run/
